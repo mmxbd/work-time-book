@@ -1,0 +1,211 @@
+<！doctype 超文本标记语言 超文本标记语言>
+<超文本标记语言 朗="zh-CN">
+<头>
+<元 字符集="UTF-8">
+<元 姓名="视口" 内容="宽度=设备宽度，初始比例=1.0">
+<标题>工时记账本</标题>
+<风格>
+*{box-sizing:border-box！important；边距：0！important；填充：0！important；字体系列：system-ui，sans-serif！important}
+身体{padding:16px！important；background：#f5f7fa！重要信息；颜色：#222！重要的}
+.card{background：#fff！重要；边框半径：12px！重要；填充：16px！重要；底边距：16px！重要；框阴影：02px8px#00000010！重要的}
+H3{margin-bottom:12px！important}
+.row{margin-bottom:10px！important}
+label{显示：块！重要信息；最低价格：4px！重要提示：字体大小：14px！重要信息；颜色：#444！重要的}
+输入，按钮{width:100%！important；padding:10px！important；border:1px solid#ddd！重要；边框半径：8px！重要；字体大小：16px！重要的}
+按钮{border：无！重要；光标：指针！重要；边距：4px0！重要}
+现在,我已经知道了.
+。btn-export{background：#059669！important；color：#fff！重要的}
+。btn-import{background：#d97706！重要信息；颜色：#fff！重要的}
+现在,我知道你在哪里.
+.Summary{background：#eff6ff！important；padding:12px！important；border-radius:8px！重要；页边距：10px0！重要的}
+.btns-row{显示：弯曲！重要；间隙：8px！重要；柔性缠绕：缠绕！重要的}
+.list{margin-top:10px!重要;max-height:220px!重要;overflow-y:auto!重要} 没有任何其他
+.item{padding:8px0！important；下边框：1px实心#eee！重要的；显示：flex！important；justify-content:space-between！important；gap:6px！important}
+</风格>
+</头>
+<身体>
+<其他 班级="卡">
+  <h3>工时录入（上午固定 7:00-11:00，4h）</h3>
+  <其他 班级="行">
+    <label>日期</label>
+    <input 类型="日期" id="工作日期">
+  </其他>
+  <其他 班级="行">
+    <label>下午上班时间</label>
+    <input 类型="时间" id="pmStart" 价值="13:00">
+  </其他>
+  <其他 班级="行">
+    <label>下班时间（跨天加班也填这个）</label>
+    <input 类型="时间" id="下班时间">
+  </其他>
+  <其他 班级="行">
+《标石》时薪(元)</标石>
+    <input 类型="数字" 步="0.01" 身份标识="小时工资" 价值="20">
+  </其他>
+  <其他 班级="行">
+    <标签><input 类型="复选框" 身份标识="isOvertimeCross"> 跨天加班</标签>
+  </其他>
+  <其他 班级="摘要">
+    <其他>当日正常工时：<跨度 身份标识="正常H">0</跨度>h</其他>
+    <其他>当日加班工时：<跨度 身份标识="overH">0</跨度>h</其他>
+    <其他>当日工资（加班1.5倍）：<跨度 身份标识="dayPay">0</跨度> 元</其他>
+  </其他>
+  <按钮 班级="btn-保存" onClick="addWork()">保存当日工时</按钮>
+<div班级="btns-row">
+    <按钮 班级="btn-export" onClick="exportData()">📤 导出备份</按钮>
+    <按钮 班级="btn-导入" onClick="文档.getElementById(“ImportFile”)。单击()">📥导入备份</按钮>
+    <input 类型="文件" 身份标识="ImportFile" 接受=".json" 风格="显示:无" onChange="importdata(这)">
+  </其他>
+  <其他 班级="摘要">
+汇总分数
+    <其他>总正常工时：<跨度 身份标识="sumNormal">0</跨度>h</其他>
+    <其他>总加班工时：<跨度 身份标识="sumOver">0</跨度>h</其他>
+    <其他>出勤天数：<跨度 身份标识="countDay">0</跨度> 天</其他>
+    <其他>累计工资：<跨度 身份标识="sumSalary">0</跨度> 元</其他>
+  </其他>
+  <其他 班级="列表" 身份标识="工作列表"></其他>
+</其他>
+
+<其他 班级="卡">
+  <h3>收支记账</h3>
+  <其他 班级="行">
+    <标签>日期</标签>
+    <input 类型="日期" 身份标识="billDate">
+  </其他>
+  <其他 班级="行">
+    <标签>类型</标签>
+    <input 类型="文本" 身份标识="billType" 占位符="工资/吃饭/打车">
+  </其他>
+  <其他 班级="行">
+    <标签>金额（收入填正数，支出负数）</标签>
+    <input 类型="数字" 步="0.01" 身份标识="billAmount">
+  </其他>
+  <按钮 班级="btn-保存" onClick="addBill()">保存账单</按钮>
+  <其他 班级="摘要">结余：<跨度 身份标识="余额">0</跨度> 元</其他>
+  <其他 班级="列表" 身份标识="帐单清单"></其他>
+</其他>
+
+剧本
+让 数据 = JSON.parse(localStorage.getItem("工作簿")) || {作品:[],票据:[]};
+Const amHour=4；
+
+功能 init(){
+  Const 今天 = 新 日期().toISOString().分离('T')[0];
+  文档.getElementById("工作日期").价值 = 今天;
+文档.getElementById("billDate").价值=today；
+  bindCalc();
+renderAll()；
+}
+功能 bindCalc(){
+["工作日期"，"pmStart"，"下班时间"，"小时工资"，"isOvertimeCross"].forEach(身份标识=>{
+    文档.getElementById(身份标识).onChange = calcDay;
+  })
+}
+功能 timeToMin(str){
+  如果(!str) 返回 0;
+  Const [h,米] = str.分离(":").地图(数量);
+  返回 h*60+米;
+}
+功能 calcDay(){
+常数PMS=timeToMin(文档.getElementById("pmStart")。价值)；
+  Const 关 = timeToMin(文档.getElementById("下班时间").价值);
+  Const 交叉 = 文档.getElementById("isOvertimeCross").检查;
+  Const 工资 = 数量(文档.getElementById("小时工资").价值)||0;
+  让 pmMin = 0;
+  如果(交叉 时间)
+{=normalPm24*60-PMS)+关闭；off；
+}其他{}其他
+pmMin=数学.最大值(0，off-PMS)；pmMin= 数学.最大值(0, 关 - PMS);
+  }
+常数PMH=PMMIn/60；常数PMH=PMMIn/60；
+  Const=数学.最小值(其他)；const 没有 = 数学.最小值(PMH,4);
+Const overPm=数学.最大值(pmh-4，0)；const overpm=数学.最大值(PMH-4，0)；
+Const normalTotal=a小时+normalPm；const normalTotal=a小时+没有；
+Const overTotal=overPm；const overTotal=overPm；
+固定工资=正常总*工资+超额总*工资*1.5；const 支付 = normalTotal * 工资 + overTotal * 工资 * 1.5;
+文件。getElementById("正常H")。textContent=normalTotal.toFixed(2)；document。getElementById("正常H")。textContent=normalTotal.toFixed(2)；
+文档.getElementById("overh")。textContent=overTotal.toFixed(2)；document。getElementById("overh")。textContent=over总计.toFixed(2)；
+文档.getElementById("dayPay").textContent=支付。toFixed(2)；文档。getElementById("dayPay")。textContent=支付.toFixed(2)；
+返回{正常：normalTotal，在…上方：overTotal，支付}；
+}
+函数addWork()
+Const d=calcDay()；
+  Const 日期 = 文档.getElementById("工作日期").价值;
+  如果(!日期 || !文档.getElementById("下班时间").价值)
+  数据.作品.推({日期,...d});
+保存()；
+renderAll()；
+  Const下一步 = 新 日期(日期);
+  下一步.setDate(下一步.GETDATE()+1);
+  文档.getElementById("工作日期").价值 = 下一步.toISOString().分离('T')[0];
+calcDay()；
+}
+功能 addBill(){
+  Const日期 = 文档.getElementById("billDate").价值;
+  Const类型 = 文档.getElementById("billType").价值.修剪();
+  没有 = 数量(文档.getElementById("billAmount").价值);
+  如果(!日期 || !类型 || isNaN(美国)){警惕的("信息不全");返回;}
+  数据.票据.推({日期,类型,美国});
+保存()；
+renderAll()；
+}
+功能 renderAll(){
+  ConstwList = 文档.getElementById("工作列表");
+wList.innerHTML=""；
+让sumNormal=0，sumOver=0，sumSal=0；让sumNormal=0，sumOver=0，sumSal=0；让sumNormal=0，sumOver=0，sumSal=0；让sumNormal=0，sumOver=0，sumSal=0；让sumNormal=0，sumOver=0，sumSal=0；让sumNormal=0，sumOver=0，sumSal=0；让sumNormal=0，sumo
+  数据.作品.foreach((w,我)=>{
+sumNormal+=w。正常；sumOver+=w。在…上方；sumSal+=w。支付；
+    Constdiv = 文档.createElement("div");
+对于一个项目,
+    div.内部文本 = `${w.日期} 正常:${w.正常.toFixed(2)}H加班：${w.在…上方.toFixed(2)}H工资：${w.支付.toFixed(2)}`;
+ConstBTN=文档.createelement("按钮")；
+BTN.className="btn-del"；BTN.内部文本="删"；
+    BTN.onClick = ()=>{数据.作品.拼接(我,1);保存();renderAll();};
+    div.appendChild(BTN); wList.appendChild(div);
+  })
+文档.getElementById("sumNormal").textContent=sumNormal.toFixed(2)；
+文档.getElementById("sumOver").textContent=sumOver.toFixed(2)；
+  文档.getElementById("countDay").textContent = 数据.作品.长度;
+文档.getElementById("sumSalary").textContent=sumSal.toFixed(2)；文档。getElementById("sumSalary").textContent=sumSal.toFixed(2)；
+
+const起泡=句档.getelementbyid("帐单")；
+起泡.innerHTML=""；
+  让 Bal = 0;Bal = 0;
+  数据.票据.foreach((b,我)=>{
+    Bal += b.美国;
+    Const 其他 = 文档.createElement("div");
+    其他.className = "项目";
+    其他.内部文本 = `${b.日期} ${b.类型} ${b.美国.toFixed(2)}`;
+Const BTN=文档.createelement("按钮")；
+BTN.className="btn-del"；BTN.内部文本="删"；
+BTN.onClick=()=>{数据.票据.拼接(我，1)；保存()；renderAll()；}；
+    其他.appendChild(BTN); 起泡.appendChild(其他);
+。btn-export{background：#059669！重要信息；颜色：#fff！重要的}
+文档.getElementById("余额").textContent = Bal.toFixed(2);
+}
+功能 保存(){
+  localStorage.setitem("工作簿",JSON.使字符串化(数据));
+}
+功能 exportData()
+Const blob=新blob([JSON.Stringify(data，null，2)]，{类型："application/json"})；const blob = 新 Blob([JSON.使字符串化(数据,null,2)],{类型:"application/json"});
+Const url=网址.createObjectURL(blob)；
+  Const a = 文档.createElement("a");
+工时记账备份.json.
+  网址.revokeObjectURL(url);
+}
+函数importdata(input){
+  Const f = input.文件[0]; 如果(!f) 返回;
+  Const r = 新 FileReader();
+r.onload=e=>{
+尝试
+      Const j = JSON.parse(e.target.result);
+      如果(!确认("导入会覆盖现有数据，确认？")) 返回;
+      数据 = j; 保存(); renderAll(); 警惕的("导入成功");
+}捕获{警报("备份文件损坏")}}catch{警惕的("备份文件损坏")}
+  }
+r.readAsText(f)；r.readAsText(f)；
+}
+init()；()；
+</剧本>剧本>
+</身体>身体>身体>身体>
+</超文本标记语言>超文本标记语言>
